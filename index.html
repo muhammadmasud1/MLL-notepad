@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Masud Language Lab Note</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+              bengali: ['Noto Serif Bengali', 'serif'],
+              chinese: ['Noto Sans SC', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg-primary: #ffffff;
+        --text-primary: #1a1a1a;
+      }
+      .dark {
+        --bg-primary: #0f172a;
+        --text-primary: #f8fafc;
+      }
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #fca5a5;
+        border-radius: 10px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #7f1d1d;
+      }
+
+      /* PRINT STYLES */
+      @media print {
+        @page {
+          margin: 20mm;
+          size: A4;
+        }
+        body {
+          background-color: white !important;
+          color: black !important;
+        }
+        header, 
+        .no-print, 
+        button,
+        input,
+        .search-bar-container {
+          display: none !important;
+        }
+        main {
+          margin: 0 !important;
+          padding: 0 !important;
+          max-width: none !important;
+        }
+        .grid {
+          display: block !important;
+        }
+        .word-card {
+          break-inside: avoid;
+          border: none !important;
+          border-bottom: 1px solid #eee !important;
+          margin-bottom: 1.5rem !important;
+          padding-bottom: 1.5rem !important;
+          box-shadow: none !important;
+        }
+        .example-section {
+          display: block !important;
+          opacity: 1 !important;
+          background: transparent !important;
+          padding: 0 !important;
+          margin-top: 10px !important;
+        }
+        .example-toggle-btn {
+          display: none !important;
+        }
+        .hanzi-main {
+          font-size: 2.5rem !important;
+          color: black !important;
+        }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "jspdf": "https://esm.sh/jspdf@^4.1.0",
+    "@google/genai": "https://esm.sh/@google/genai"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
